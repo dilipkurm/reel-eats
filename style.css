@@ -1,0 +1,577 @@
+body {
+    margin: 0;
+    font-family: 'Arial', sans-serif;
+    background-color: #f8f1e7;  /* Lightest from your palette */
+    color: #3a2116;             /* Dark text for good contrast */
+}
+
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: #f7ead9;  /* Warm brown background */
+    padding: 20px 50px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    position: relative;
+}
+
+.brand h1 {
+    color: #3a2116;
+    font-size: 2.4rem;
+    margin: 0;
+    letter-spacing: 1px;
+}
+
+.nav-links {
+    display: flex;
+    gap: 40px;
+}
+
+.nav-links a {
+    color: #f7ead9;
+    text-decoration: none;
+    font-size: 1.1rem;
+    font-weight: bold;
+    padding: 8px 0;
+    position: relative;
+    transition: color 0.3s;
+}
+
+.nav-links a:hover {
+    color: #f2c188;
+}
+
+.nav-links a::after {
+    content: '';
+    position: absolute;
+    width: 0;
+    height: 3px;
+    bottom: 0;
+    left: 0;
+    background-color: #a63a24;
+    transition: width 0.3s;
+}
+
+.nav-links a:hover::after {
+    width: 100%;
+}
+
+/* Hamburger Menu - Hidden by default */
+.hamburger {
+    display: none;
+    font-size: 1.6rem;
+    background: none;
+    border: none;
+    color: #3a2116;
+    cursor: pointer;
+    padding: 8px;
+    z-index: 100;
+}
+
+.hero {
+    padding: 10px;
+    text-align: center;
+    min-height: 80vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+}
+
+.hero-content {
+    max-width: 900px;
+    margin: 0 auto;
+    position: relative;
+    z-index: 1;
+}
+
+.hero h2 {
+    font-size: 3.8rem;
+    font-weight: bold;
+    color: #3a2116;
+    margin: 0 0 20px;
+}
+
+.hero h1 {
+    font-size: 4.5rem;
+    font-weight: 900;
+    color: #3a2116;
+    line-height: 1.1;
+    margin: 0 0 40px;
+}
+
+.hero p {
+    font-size: 1.5rem;
+    color: #3a2116;
+    margin: 0 0 60px;
+    line-height: 1.6;
+    opacity: 0.95;
+}
+
+.btn {
+    background-color: #3a2116;
+    color: #f7ead9;
+    padding: 18px 50px;
+    font-size: 1.4rem;
+    font-weight: bold;
+    border-radius: 50px;
+    text-decoration: none;
+    box-shadow: 0 6px 20px rgba(0,0,0,0.15);
+    transition: background 0.3s;
+    display: inline-block;
+}
+
+.btn:hover {
+    background-color: #7b4b2a;
+}
+
+.floating-icons {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    overflow: hidden;
+    z-index: 0;
+}
+
+.float-icon {
+    position: absolute;
+    width: 120px;
+    opacity: 0.7;
+    animation: float 20s infinite linear;
+}
+
+.icon1 { top: 20%; left: 10%; animation-delay: 0s; }
+.icon2 { top: 30%; right: 5%; animation-delay: 5s; width: 250px; }
+.icon3 { bottom: 25%; left: 20%; animation-delay: 10s; }
+.icon4 { bottom: 15%; right: 10%; animation-delay: 15s; }
+
+@keyframes float {
+    0% { transform: translateY(0) translateX(0) rotate(0deg); }
+    25% { transform: translateY(-40px) translateX(30px) rotate(10deg); }
+    50% { transform: translateY(-20px) translateX(-20px) rotate(-10deg); }
+    75% { transform: translateY(30px) translateX(40px) rotate(15deg); }
+    100% { transform: translateY(0) translateX(0) rotate(0deg); }
+}
+
+.cuisines {
+    background-color: #f7ead9;
+    padding: 60px 20px;
+    text-align: center;
+}
+
+.cuisines h2 {
+    font-size: 2.5rem;
+    color: #3a2116;
+    margin-bottom: 40px;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+.cuisine-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+    gap: 30px;
+    justify-items: center;
+}
+
+.cuisine-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    transition: transform 0.3s;
+}
+
+.cuisine-item:hover {
+    transform: scale(1.1);
+}
+
+.cuisine-item img {
+    width: 100px;
+    height: 100px;
+    object-fit: cover;
+    border-radius: 50%;
+    border: 4px solid #a63a24;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+}
+
+.cuisine-item p {
+    margin-top: 15px;
+    font-size: 1.1rem;
+    font-weight: bold;
+    color: #3a2116;
+}
+
+.restaurant-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 40px;
+    justify-content: center;
+}
+
+.restaurant-card {
+    width: 100%;
+    max-width: 320px;
+    margin: 0 auto;
+    background-color: rgba(224, 216, 207, 0.7);
+    border-radius: 0.5rem;
+    padding: 0.75rem;
+    border: 1px solid #d4c4b5;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -2px rgba(0, 0, 0, 0.1);
+    transition: all 0.3s ease;
+    display: flex;
+    flex-direction: column;
+}
+
+.restaurant-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -4px rgba(0, 0, 0, 0.1);
+}
+
+.restaurant-card:focus-within {
+    outline: none;
+    border-color: #4a3728;
+}
+
+.restaurant-card img {
+    width: 100%;
+    height: 160px;
+    object-fit: cover;
+    border-radius: 0.375rem;
+    margin-bottom: 12px;
+}
+
+.card-info {
+    padding: 0;
+    text-align: left;
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.card-info h3 {
+    font-size: 1.4rem;
+    color: #3a2116;
+    margin: 0 0 4px;
+}
+
+.card-info p {
+    font-size: 0.95rem;
+    color: #3a2116;
+    margin: 0 0 8px;
+    opacity: 0.9;
+}
+
+.details {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.95rem;
+    color: #3a2116;
+    font-weight: bold;
+    margin: 0 0 10px;
+}
+
+.card-info .btn {
+    align-self: flex-start;
+    background-color: #a63a24;
+    color: #f7ead9;
+    padding: 8px 16px;
+    font-size: 0.95rem;
+    font-weight: bold;
+    border-radius: 30px;
+    text-decoration: none;
+    transition: all 0.3s;
+}
+
+.card-info .btn:hover {
+    background-color: #f2c188;
+    color: #3a2116;
+}
+
+.footer {
+    background-color: #3a2116;
+    color: #f7ead9;
+    padding: 60px 20px 30px;
+    margin-top: 80px;
+}
+
+.footer .container {
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.footer-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 40px;
+    margin-bottom: 40px;
+}
+
+.footer-brand h3 {
+    font-size: 2rem;
+    color: #f2c188;
+    margin-bottom: 10px;
+}
+
+.footer-brand p {
+    opacity: 0.9;
+    font-size: 1rem;
+}
+
+.footer-links h4,
+.footer-social h4 {
+    font-size: 1.2rem;
+    margin-bottom: 15px;
+    color: #f2c188;
+}
+
+.footer-links a {
+    display: block;
+    color: #f7ead9;
+    text-decoration: none;
+    margin-bottom: 10px;
+    opacity: 0.8;
+    transition: opacity 0.3s;
+}
+
+.footer-links a:hover {
+    opacity: 1;
+}
+
+.social-icons a {
+    display: inline-block;
+    margin-right: 20px;
+    color: #f7ead9;
+    font-size: 1.1rem;
+    opacity: 0.8;
+    transition: opacity 0.3s;
+}
+
+.social-icons a:hover {
+    opacity: 1;
+}
+
+.footer-bottom {
+    text-align: center;
+    padding-top: 20px;
+    border-top: 1px solid #7b4b2a;
+    font-size: 0.9rem;
+    opacity: 0.7;
+}
+
+/* ====================== RESPONSIVE MEDIA QUERIES ====================== */
+
+@media (max-width: 1024px) {
+    .hero h2 {
+        font-size: 3rem;
+    }
+    .hero h1 {
+        font-size: 3.8rem;
+    }
+    .hero p {
+        font-size: 1.3rem;
+    }
+    .btn {
+        padding: 16px 40px;
+        font-size: 1.2rem;
+    }
+}
+
+@media (max-width: 768px) {
+    .navbar {
+        padding: 15px 30px;
+    }
+
+    .brand h1 {
+        font-size: 2rem;
+    }
+
+    /* Show hamburger and hide desktop nav */
+    .hamburger {
+        display: block;
+    }
+
+    .nav-links {
+        display: none;
+        flex-direction: column;
+        width: 100%;
+        background-color: #f7ead9;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        padding: 20px 0;
+        gap: 20px;
+        align-items: center;
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        z-index: 99;
+    }
+
+    .nav-links.active {
+        display: flex;
+    }
+
+    .nav-links a {
+        color: #3a2116;
+        font-size: 1.2rem;
+        width: 80%;
+        text-align: center;
+    }
+
+    .nav-links a:hover {
+        color: #a63a24;
+    }
+
+    .hero {
+        min-height: 70vh;
+        padding: 20px;
+    }
+
+    .hero h2 {
+        font-size: 2.5rem;
+    }
+
+    .hero h1 {
+        font-size: 3rem;
+    }
+
+    .hero p {
+        font-size: 1.2rem;
+        margin-bottom: 40px;
+    }
+
+    .btn {
+        padding: 14px 36px;
+        font-size: 1.1rem;
+    }
+
+    .cuisines {
+        padding: 50px 20px;
+    }
+
+    .cuisines h2 {
+        font-size: 2.2rem;
+    }
+
+    .cuisine-grid {
+        grid-template-columns: repeat(auto-fit, minmax(100px, 1fr));
+        gap: 25px;
+    }
+
+    .cuisine-item img {
+        width: 80px;
+        height: 80px;
+    }
+
+    .cuisine-item p {
+        font-size: 1rem;
+    }
+
+    .float-icon {
+        width: 80px !important;
+        opacity: 0.5;
+    }
+
+    .icon2 {
+        width: 150px !important;
+    }
+}
+
+@media (max-width: 480px) {
+    .navbar {
+        padding: 15px 20px;
+    }
+
+    .brand h1 {
+        font-size: 1.8rem;
+    }
+
+    .hero {
+        min-height: 60vh;
+    }
+
+    .hero h2 {
+        font-size: 2rem;
+    }
+
+    .hero h1 {
+        font-size: 2.5rem;
+    }
+
+    .hero p {
+        font-size: 1.1rem;
+    }
+
+    .btn {
+        padding: 12px 30px;
+        font-size: 1rem;
+    }
+
+    .cuisines {
+        padding: 40px 15px;
+    }
+
+    .cuisines h2 {
+        font-size: 2rem;
+    }
+
+    .cuisine-grid {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 20px;
+    }
+
+    .cuisine-item img {
+        width: 70px;
+        height: 70px;
+        border-width: 3px;
+    }
+
+    .restaurant-grid {
+        gap: 30px;
+    }
+
+    .restaurant-card img {
+        height: 140px;
+    }
+
+    .card-info h3 {
+        font-size: 1.2rem;
+    }
+
+    .footer {
+        padding: 50px 15px 30px;
+    }
+
+    .footer-grid {
+        grid-template-columns: 1fr;
+        text-align: center;
+    }
+
+    .social-icons a {
+        margin-right: 15px;
+        margin-bottom: 10px;
+    }
+
+    .float-icon {
+        width: 60px !important;
+        opacity: 0.4;
+    }
+
+    .icon2 {
+        width: 120px !important;
+    }
+}
+
+/* Safety: Ensure hamburger is never visible on desktop */
+@media (min-width: 769px) {
+    .hamburger {
+        display: none !important;
+    }
+}
